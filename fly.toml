@@ -7,13 +7,10 @@ app = 'sticker-bot-wrznuq'
 primary_region = 'sin'
 
 [build]
-[http_service]
-  internal_port = 8080
-  force_https = true
-  auto_stop_machines = 'stop'
-  auto_start_machines = true
-  min_machines_running = 0
-  processes = ['app']
+
+# No [http_service]: this bot is a long-polling worker with no HTTP traffic.
+# auto_stop_machines would stop the only Machine after minutes idle and
+# nothing could wake it again, so the section was removed on purpose.
 
 [[vm]]
   memory = '256mb'
